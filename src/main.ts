@@ -1,1 +1,1 @@
-console.log("Hello, World!");
+import "./in-memory/main.ts";

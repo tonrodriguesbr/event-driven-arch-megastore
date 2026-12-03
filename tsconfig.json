@@ -4,9 +4,11 @@
 
   "compilerOptions": {
     "lib": ["es2025", "ESNext.Collection", "ESNext.Temporal"],
-    "module": "nodenext",
+    "module": "preserve",
+    "noEmit": true,
     "target": "es2025",
     "types": ["node"],
+    "allowImportingTsExtensions": true,
 
     "esModuleInterop": true,
     "skipLibCheck": true

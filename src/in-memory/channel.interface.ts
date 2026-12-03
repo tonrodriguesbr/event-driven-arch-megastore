@@ -1,5 +1,5 @@
 import EventEmitter from "node:events";
-import type { Message } from "./message.js";
+import { type Message } from "./message.ts";
 
 export interface Channel {
   name: string;

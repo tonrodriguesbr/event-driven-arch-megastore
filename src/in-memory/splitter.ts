@@ -4,7 +4,7 @@ import { type Order } from "./order.interface.ts";
 
 export function splitter(message: Message) {
   const order: Order = JSON.parse(message.payload);
-  console.debug("Splitando pedido %o em itens", order);
+  // console.debug("Splitando pedido %o em itens", order);
 
   for (const item of order.items) {
     const newOrderItemMessage = createMessage({

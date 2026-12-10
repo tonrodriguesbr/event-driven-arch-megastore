@@ -6,6 +6,7 @@ import "./splitter.ts";
 import "./router.ts";
 import "./check-computer-inventory.ts";
 import "./check-smartphone-inventory.ts";
+import "./aggregator.ts";
 
 const orderItem: OrderItem = {
   id: "C_001",
@@ -28,14 +29,24 @@ const orderItem3: OrderItem = {
   unitPrice: 4000,
 };
 
-const order: Order = {
+const order1: Order = {
   id: "O_001",
   clientId: "C_001",
-  items: [orderItem, orderItem2, orderItem3],
+  items: [orderItem, orderItem2],
 };
 
-const message = createMessage({
-  payload: order,
-});
+const order2: Order = {
+  id: "O_002",
+  clientId: "C_002",
+  items: [orderItem3],
+};
 
-CHANNELS.NEW_ORDERS.send(message);
+const orders: Order[] = [order1, order2];
+
+for (const order of orders) {
+  const message = createMessage({
+    payload: order,
+  });
+
+  CHANNELS.NEW_ORDERS.send(message);
+}

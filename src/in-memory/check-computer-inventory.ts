@@ -18,6 +18,8 @@ export async function checkComputerInventory(message: Message) {
   } else {
     console.debug("Item de pedido %o não está em estoque", orderItem);
   }
+
+  CHANNELS.STATUS_ORDER_ITEM.send(message);
 }
 
 CHANNELS.CHECK_COMPUTER_INVENTORY.subscribe(checkComputerInventory);
